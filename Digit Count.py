@@ -3,14 +3,12 @@ print("Number Digits count")
 print("******************************************************************************************************************************************")
 
 string = input("Enter a number : ")
-fig = input("Enter a single digit from your number : ")
-i = 0
-count = 0
-while(i < len(string)):
-    if(string[i] == fig):
-        count = count + 1
-    i = i + 1
-if count == 0:
-    print("This digit does not exist in your word")
-else:
-    print(fig, "has occured in your number", count , "times")
+
+# Create a set of digits in the number to avoid repeating the same digit
+digits_seen = set()
+
+for digit in string:
+    if digit.isdigit() and digit not in digits_seen:
+        count = string.count(digit)
+        print(f"{digit} has occurred in your number {count} times")
+        digits_seen.add(digit)
